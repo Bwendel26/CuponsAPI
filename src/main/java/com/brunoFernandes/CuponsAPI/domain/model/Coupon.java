@@ -24,7 +24,8 @@ public class Coupon {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "code", nullable = false)
+    @Embedded
+    @AttributeOverride(name = "value", column = @Column(name = "code", nullable = false, length = 6))
     private CouponCode code;
 
     @Column(name = "description", nullable = false)
@@ -69,7 +70,7 @@ public class Coupon {
         if  (discountValue == null) {
             throw new IllegalArgumentException("discountValue cannot be null");
         }
-        if  (discountValue.compareTo(MINIMUN_DISCOUNT_AMOUNT) < 0.5) {
+        if  (discountValue.compareTo(MINIMUN_DISCOUNT_AMOUNT) < 0) {
             throw new IllegalArgumentException("discountValue cannot be less than 0.5");
         }
     }
