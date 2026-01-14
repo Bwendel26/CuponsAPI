@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test:*)",
+      "Bash(cmd /c:*)",
+      "Bash(powershell -Command \"cd ''C:\\\\Users\\\\bwend\\\\dev\\\\camelloncase\\\\workstation\\\\CuponsAPI''; mvn test 2>&1\")",
+      "Bash(powershell -Command:*)"
+    ]
+  }
+}
